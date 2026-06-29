@@ -1,4 +1,4 @@
-package net.steveson.greedydeployers;
+package net.steveson.enchantdesires;
 
 import java.util.List;
 
