@@ -1,6 +1,7 @@
 package net.steveson.enchantdesires;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import net.steveson.enchantdesires.block.ModBlockEntities;
 import net.steveson.enchantdesires.block.ModBlocks;
 import org.slf4j.Logger;
 
@@ -38,6 +39,9 @@ public class CreateEnchantableDesiresMod {
         REGISTRATE.registerEventListeners(modEventBus);
 
         ModBlocks.register();
+        ModBlockEntities.register();
+
+
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.

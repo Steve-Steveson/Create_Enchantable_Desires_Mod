@@ -6,13 +6,18 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BoreBlock.class)
 public class BoreBlockMixin extends Block {
@@ -20,6 +25,16 @@ public class BoreBlockMixin extends Block {
     public BoreBlockMixin(Properties properties) {
         super(properties);
     }
+
+
+//    https://youtu.be/zqJ5zkbMh8I?t=268
+//    @Inject(method = "getShape", at = @At("RETURN"), cancellable = true)
+//    protected void getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, CallbackInfoReturnable<VoxelShape> cir) {
+//        cir.setReturnValue(
+//                context.equals(CollisionContext.empty()) ? Block.box(7, 7, 7, 9, 9, 9) : super.getShape(state, level, pos, context)
+//        );
+//    }
+
 
     @Unique
     @Override

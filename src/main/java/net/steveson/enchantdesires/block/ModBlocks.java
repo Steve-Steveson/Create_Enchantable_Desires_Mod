@@ -19,7 +19,8 @@ import static net.steveson.enchantdesires.CreateEnchantableDesiresMod.REGISTRATE
 public class ModBlocks {
 
 
-    public static final BlockEntry<EnchantableBoreBlock> ENCHANTABLE_BORE_BLOCK = REGISTRATE.block("enchantable_bore_block", EnchantableBoreBlock::new)
+    public static final BlockEntry<EnchantableBoreBlock> ENCHANTABLE_BORE_BLOCK = REGISTRATE
+            .block("enchantable_bore_block", EnchantableBoreBlock::new)
             .initialProperties(SharedProperties::netheriteMetal)
             .properties(p -> p.mapColor(MapColor.STONE).sound(new DeferredSoundType(0.9f, 1.25f, () -> SoundEvents.NETHERITE_BLOCK_BREAK,
                     () -> SoundEvents.NETHERITE_BLOCK_STEP, () -> SoundEvents.NETHERITE_BLOCK_PLACE,
