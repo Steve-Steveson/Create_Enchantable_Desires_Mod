@@ -1,9 +1,9 @@
 package net.steveson.enchantdesires;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
-import io.github.cotrin8672.cem.util.EnchantableBlockMapping;
 import net.steveson.enchantdesires.block.ModBlockEntities;
 import net.steveson.enchantdesires.block.ModBlocks;
+import net.steveson.enchantdesires.util.EnchantableBlockMappingCaller;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -15,7 +15,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -56,7 +55,7 @@ public class CreateEnchantableDesiresMod {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
-//        EnchantableBlockMapping
+        EnchantableBlockMappingCaller.registerAll();
 //        // Some common setup code
 //        LOGGER.info("HELLO FROM COMMON SETUP");
 //
