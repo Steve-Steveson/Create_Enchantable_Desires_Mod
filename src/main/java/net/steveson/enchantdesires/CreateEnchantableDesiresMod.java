@@ -1,6 +1,7 @@
 package net.steveson.enchantdesires;
 
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import io.github.cotrin8672.cem.util.EnchantableBlockMapping;
 import net.steveson.enchantdesires.block.ModBlockEntities;
 import net.steveson.enchantdesires.block.ModBlocks;
 import org.slf4j.Logger;
@@ -55,6 +56,7 @@ public class CreateEnchantableDesiresMod {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+//        EnchantableBlockMapping
 //        // Some common setup code
 //        LOGGER.info("HELLO FROM COMMON SETUP");
 //
