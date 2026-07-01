@@ -48,12 +48,14 @@ public class EnchantableBoreBlockEntity extends SmartBlockEntity implements Ench
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         readEnchantments(tag, registries);
+        System.out.println("QQQ I AM READING");
         super.read(tag, registries, clientPacket);
     }
 
     @Override
     public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
         writeEnchantments(compound, registries);
+        System.out.println("QQQ I AM WRITING");
         super.write(compound, registries, clientPacket);
     }
 
@@ -72,11 +74,13 @@ public class EnchantableBoreBlockEntity extends SmartBlockEntity implements Ench
 
     @Override
     public ItemEnchantments getEnchantments() {
+        System.out.println("QQQ I AM GETTING THE ENCHANTMENT");
         return enchantments;
     }
 
     @Override
     public void setEnchantment(ItemEnchantments enchantments) {
+        System.out.println("QQQ I AM SETTING THE ENCHANTMENT");
         this.enchantments = enchantments;
     }
 }

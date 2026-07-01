@@ -12,6 +12,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 public interface EnchantableBlockEntity {
 
     ItemEnchantments getEnchantments();
+
     void setEnchantment(ItemEnchantments enchantments);
 
     default int getEnchantmentLevel(Holder<Enchantment> enchantment) {
@@ -19,6 +20,8 @@ public interface EnchantableBlockEntity {
     }
 
     default void readEnchantments(CompoundTag tag, HolderLookup.Provider provider) {
+        System.out.println("QQQ I AM READING THE ENCHANTMENT");
+
         if (tag.contains("Enchantments")) {
             RegistryOps<Tag> registryOps = provider.createSerializationContext(NbtOps.INSTANCE);
             ItemEnchantments.CODEC
@@ -30,6 +33,8 @@ public interface EnchantableBlockEntity {
     }
 
     default void writeEnchantments(CompoundTag tag, HolderLookup.Provider provider) {
+        System.out.println("QQQ I AM WRITING THE ENCHANTMENT");
+
         if (!getEnchantments().isEmpty()) {
             var registryOps = provider.createSerializationContext(NbtOps.INSTANCE);
             ItemEnchantments.CODEC
