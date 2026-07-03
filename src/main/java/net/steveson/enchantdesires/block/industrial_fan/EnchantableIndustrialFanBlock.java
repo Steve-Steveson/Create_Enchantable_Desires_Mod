@@ -1,0 +1,75 @@
+package net.steveson.enchantdesires.block.industrial_fan;
+
+import dev.lopyluna.dndesires.content.blocks.kinetics.industrial_fan.IndustrialFanBE;
+import dev.lopyluna.dndesires.content.blocks.kinetics.industrial_fan.IndustrialFanBlock;
+import dev.lopyluna.dndesires.register.DesiresBlocks;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.HitResult;
+import net.steveson.enchantdesires.block.IEnchantableBlockEntity;
+import net.steveson.enchantdesires.block.ModBlockEntities;
+import net.steveson.enchantdesires.block.bore.EnchantableBoreBlockEntity;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Set;
+
+public class EnchantableIndustrialFanBlock extends IndustrialFanBlock {
+    public EnchantableIndustrialFanBlock(Properties properties) {
+        super(properties);
+    }
+
+
+    //    @Override
+//    public Class<EnchantableBoreBlockEntity> getBlockEntityClass() {
+//        return EnchantableBoreBlockEntity.class;
+//    }
+
+    @Override
+    public BlockEntityType<? extends IndustrialFanBE> getBlockEntityType() {
+        return ModBlockEntities.ENCHANTABLE_INDUSTRIAL_FAN_BLOCK_ENTITY.get();
+    }
+
+    // Handle middle-clicking
+    @Override
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        ItemStack stack = new ItemStack(DesiresBlocks.INDUSTRIAL_FAN);
+        if (blockEntity instanceof IEnchantableBlockEntity) {
+            Set<Object2IntMap.Entry<Holder<Enchantment>>> enchantments = ((IEnchantableBlockEntity) blockEntity).getEnchantments().entrySet();
+            for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments) {
+                stack.enchant(entry.getKey(), entry.getIntValue());
+            }
+        }
+        return stack;
+    }
+
+    // Initializes Enchantment data when block placed
+    @Override
+    public void setPlacedBy(Level worldIn, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(worldIn, pos, state, placer, stack);
+        BlockEntity blockEntity = worldIn.getBlockEntity(pos);
+        if (blockEntity instanceof IEnchantableBlockEntity) {
+            ItemEnchantments enchantments = stack.get(DataComponents.ENCHANTMENTS) != null ? stack.get(DataComponents.ENCHANTMENTS) : ItemEnchantments.EMPTY;
+            ((IEnchantableBlockEntity) blockEntity).setEnchantment(enchantments);
+            DataComponentMap components = DataComponentMap.builder()
+                    .addAll(blockEntity.components())
+                    .set(DataComponents.ENCHANTMENTS, stack.get(DataComponents.ENCHANTMENTS) != null ? stack.get(DataComponents.ENCHANTMENTS) : ItemEnchantments.EMPTY)
+                    .build();
+            blockEntity.setComponents(components);
+        }
+    }
+}

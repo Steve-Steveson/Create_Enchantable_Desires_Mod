@@ -16,11 +16,11 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.steveson.enchantdesires.block.EnchantableBlockEntity;
+import net.steveson.enchantdesires.block.IEnchantableBlockEntity;
 
 import java.util.List;
 
-public class EnchantableBoreBlockEntity extends SmartBlockEntity implements EnchantableBlockEntity, IHaveGoggleInformation, IHaveHoveringInformation {
+public class EnchantableBoreBlockEntity extends SmartBlockEntity implements IEnchantableBlockEntity, IHaveGoggleInformation, IHaveHoveringInformation {
 //    private final EnchantableBlockEntity DELEGATE = new EnchantableBlockEntityDelegate();
 
     public EnchantableBoreBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {

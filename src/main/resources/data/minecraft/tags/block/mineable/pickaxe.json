@@ -16,6 +16,8 @@
     "enchantable_dndesires:brown_enchantable_bore_block",
     "enchantable_dndesires:green_enchantable_bore_block",
     "enchantable_dndesires:red_enchantable_bore_block",
-    "enchantable_dndesires:black_enchantable_bore_block"
+    "enchantable_dndesires:black_enchantable_bore_block",
+
+    "enchantable_dndesires:enchantable_industrial_fan"
   ]
 }
