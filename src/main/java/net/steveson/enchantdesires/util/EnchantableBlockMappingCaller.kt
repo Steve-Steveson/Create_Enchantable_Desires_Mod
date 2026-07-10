@@ -13,6 +13,7 @@ object EnchantableBlockMappingCaller {
             EnchantableBlockMapping.register(DesiresBlocks.DYED_BORE_BLOCK.get(color) to ModBlocks.DYED_ENCHANTABLE_BORE_BLOCK.get(color))
         }
         EnchantableBlockMapping.register(DesiresBlocks.INDUSTRIAL_FAN to ModBlocks.ENCHANTABLE_INDUSTRIAL_FAN_BLOCK)
+        EnchantableBlockMapping.register(DesiresBlocks.GOLDEN_MIXER to ModBlocks.ENCHANTABLE_GOLDEN_MIXER_BLOCK)
 
     }
 }

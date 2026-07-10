@@ -1,0 +1,69 @@
+package net.steveson.enchantdesires.block.golden_mixer;
+
+import com.simibubi.create.foundation.utility.CreateLang;
+import dev.lopyluna.dndesires.content.blocks.kinetics.golden_mixer.GoldenMixerBE;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import joptsimple.internal.Strings;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.steveson.enchantdesires.block.IEnchantableBlockEntity;
+
+import java.util.List;
+
+public class EnchantableGoldenMixerBlockEntity extends GoldenMixerBE implements IEnchantableBlockEntity {
+    public EnchantableGoldenMixerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+//        return IHaveGoggleInformation.super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        if (getEnchantments().entrySet().isEmpty()) {
+//            return false;
+            CreateLang.text(Strings.repeat(' ', 0))
+                    .add(Component.literal("This has no Enchants"))
+                    .forGoggles(tooltip);
+        }
+        for (Object2IntMap.Entry<Holder<Enchantment>> enchantment : getEnchantments().entrySet()) {
+            CreateLang.text(Strings.repeat(' ', 0))
+                    .add(Enchantment.getFullname(enchantment.getKey(), enchantment.getIntValue()))
+                    .forGoggles(tooltip);
+        }
+        return true;
+    }
+
+
+    @Override
+    protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        readEnchantments(tag, registries);
+        super.read(tag, registries, clientPacket);
+    }
+
+    @Override
+    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
+        writeEnchantments(compound, registries);
+        super.write(compound, registries, clientPacket);
+    }
+
+
+    // Delegate functions
+    private ItemEnchantments enchantments = ItemEnchantments.EMPTY;
+
+    @Override
+    public ItemEnchantments getEnchantments() {
+        return enchantments;
+    }
+
+    @Override
+    public void setEnchantment(ItemEnchantments enchantments) {
+        this.enchantments = enchantments;
+    }
+}

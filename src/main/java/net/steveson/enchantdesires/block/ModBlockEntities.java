@@ -3,6 +3,8 @@ package net.steveson.enchantdesires.block;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreBlockEntity;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreRenderer;
+import net.steveson.enchantdesires.block.golden_mixer.EnchantableGoldenMixerBlockEntity;
+import net.steveson.enchantdesires.block.golden_mixer.EnchantableGoldenMixerRenderer;
 import net.steveson.enchantdesires.block.industrial_fan.EnchantableIndustrialFanBlock;
 import net.steveson.enchantdesires.block.industrial_fan.EnchantableIndustrialFanBlockEntity;
 import net.steveson.enchantdesires.block.industrial_fan.EnchantableIndustrialFanRenderer;
@@ -23,6 +25,13 @@ public class ModBlockEntities {
 //            .visual(() -> SingleAxisRotatingVisual.of(DesiresPartialModels.SPUD_GEAR), true)
             .validBlocks(ModBlocks.ENCHANTABLE_INDUSTRIAL_FAN_BLOCK)
             .renderer(() -> EnchantableIndustrialFanRenderer::new)
+            .register();
+
+    public static final BlockEntityEntry<EnchantableGoldenMixerBlockEntity> ENCHANTABLE_GOLDEN_MIXER_BLOCK_ENTITY = REGISTRATE
+            .blockEntity("enchantable_golden_mixer", EnchantableGoldenMixerBlockEntity::new)
+//            .visual(() -> SingleAxisRotatingVisual.of(DesiresPartialModels.SPUD_GEAR), true)
+            .validBlocks(ModBlocks.ENCHANTABLE_GOLDEN_MIXER_BLOCK)
+            .renderer(() -> EnchantableGoldenMixerRenderer::new)
             .register();
 
     public static void register() {}

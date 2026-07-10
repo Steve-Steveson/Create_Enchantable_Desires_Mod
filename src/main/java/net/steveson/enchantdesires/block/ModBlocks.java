@@ -1,6 +1,7 @@
 package net.steveson.enchantdesires.block;
 
 import com.simibubi.create.foundation.block.DyedBlockList;
+import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -15,9 +16,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.steveson.enchantdesires.CreateEnchantableDesiresMod;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreBlock;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreBlockMovementBehavior;
+import net.steveson.enchantdesires.block.golden_mixer.EnchantableGoldenMixerBlock;
 import net.steveson.enchantdesires.block.industrial_fan.EnchantableIndustrialFanBlock;
 
 import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
+import static com.simibubi.create.foundation.data.TagGen.axeOrPickaxe;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
 import static net.steveson.enchantdesires.CreateEnchantableDesiresMod.REGISTRATE;
 
@@ -59,6 +62,18 @@ public class ModBlocks {
             .transform(pickaxeOnly())
 //            .transform(DStress.setImpact(4))
 //            .transform(DStress.setCapacity(16))
+//            .build()
+            .register();
+
+    public static final BlockEntry<EnchantableGoldenMixerBlock> ENCHANTABLE_GOLDEN_MIXER_BLOCK = REGISTRATE
+            .block("enchantable_golden_mixer", EnchantableGoldenMixerBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .addLayer(() -> RenderType::cutoutMipped)
+            .properties(p -> p.noOcclusion().mapColor(MapColor.STONE))
+            .blockstate((c, p) ->
+                    p.simpleBlock(c.getEntry(), AssetLookup.partialBaseModel(c, p)))
+            .transform(axeOrPickaxe())
+//            .transform(DStress.setImpact(8))
 //            .build()
             .register();
 
