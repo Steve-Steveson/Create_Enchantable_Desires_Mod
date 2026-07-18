@@ -3,6 +3,7 @@ package net.steveson.enchantdesires;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import net.steveson.enchantdesires.block.ModBlockEntities;
 import net.steveson.enchantdesires.block.ModBlocks;
+import net.steveson.enchantdesires.item.ModItems;
 import net.steveson.enchantdesires.util.EnchantableBlockMappingCaller;
 import org.slf4j.Logger;
 
@@ -38,6 +39,9 @@ public class CreateEnchantableDesiresMod {
 
 
         REGISTRATE.registerEventListeners(modEventBus);
+
+        ModItems.register(modEventBus);
+        ModBlocks.registerTest(modEventBus);
 
         ModBlocks.register();
         ModBlockEntities.register();
