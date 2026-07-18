@@ -14,12 +14,15 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.HitResult;
 import net.steveson.enchantdesires.block.IEnchantableBlockEntity;
 import net.steveson.enchantdesires.block.ModBlockEntities;
@@ -77,4 +80,18 @@ public class EnchantableBoreBlock  extends BoreBlock implements IBE<EnchantableB
             blockEntity.setComponents(components);
         }
     }
+
+
+
+    
+
+//    @Override
+//    protected boolean canBeReplaced(BlockState state, Fluid fluid) {
+//        return false;
+//    }
+//
+//    @Override
+//    public boolean canBeHydrated(BlockState state, BlockGetter getter, BlockPos pos, FluidState fluid, BlockPos fluidPos) {
+//        return super.canBeHydrated(state, getter, pos, fluid, fluidPos);
+//    }
 }
