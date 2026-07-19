@@ -80,18 +80,4 @@ public class EnchantableBoreBlock  extends BoreBlock implements IBE<EnchantableB
             blockEntity.setComponents(components);
         }
     }
-
-
-
-    
-
-//    @Override
-//    protected boolean canBeReplaced(BlockState state, Fluid fluid) {
-//        return false;
-//    }
-//
-//    @Override
-//    public boolean canBeHydrated(BlockState state, BlockGetter getter, BlockPos pos, FluidState fluid, BlockPos fluidPos) {
-//        return super.canBeHydrated(state, getter, pos, fluid, fluidPos);
-//    }
 }

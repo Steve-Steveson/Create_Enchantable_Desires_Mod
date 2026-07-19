@@ -29,7 +29,8 @@ public class ModBlocks {
             .initialProperties(SharedProperties::netheriteMetal)
             .properties(p -> p.mapColor(MapColor.STONE).sound(new DeferredSoundType(0.9f, 1.25f, () -> SoundEvents.NETHERITE_BLOCK_BREAK,
                     () -> SoundEvents.NETHERITE_BLOCK_STEP, () -> SoundEvents.NETHERITE_BLOCK_PLACE,
-                    () -> SoundEvents.NETHERITE_BLOCK_HIT, () -> SoundEvents.NETHERITE_BLOCK_FALL)))
+                    () -> SoundEvents.NETHERITE_BLOCK_HIT, () -> SoundEvents.NETHERITE_BLOCK_FALL))
+                    .forceSolidOn())
             .onRegister(movementBehaviour(new EnchantableBoreBlockMovementBehavior()))
             .transform(pickaxeOnly())
 //            .build()
@@ -41,7 +42,8 @@ public class ModBlocks {
                 .initialProperties(SharedProperties::netheriteMetal)
                 .properties(p -> p.mapColor(color.getMapColor()).sound(new DeferredSoundType(0.9f, 1.25f, () -> SoundEvents.NETHERITE_BLOCK_BREAK,
                         () -> SoundEvents.NETHERITE_BLOCK_STEP, () -> SoundEvents.NETHERITE_BLOCK_PLACE,
-                        () -> SoundEvents.NETHERITE_BLOCK_HIT, () -> SoundEvents.NETHERITE_BLOCK_FALL)))
+                        () -> SoundEvents.NETHERITE_BLOCK_HIT, () -> SoundEvents.NETHERITE_BLOCK_FALL))
+                        .forceSolidOn())
                 .onRegister(movementBehaviour(new EnchantableBoreBlockMovementBehavior()))
                 .transform(pickaxeOnly())
 //                .tag(DesiresTags.ItemTags.DYED_BLOCKS.tag, BORE_BLOCKS)
