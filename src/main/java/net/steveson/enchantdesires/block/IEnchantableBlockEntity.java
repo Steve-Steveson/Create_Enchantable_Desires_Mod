@@ -20,12 +20,7 @@ public interface IEnchantableBlockEntity {
     }
 
     default void readEnchantments(CompoundTag tag, HolderLookup.Provider provider) {
-//        System.out.println("QQQ I AM READING THE ENCHANTMENT");
 
-//        System.out.println("Tags:");
-//        for (String tagKey : tag.getAllKeys()) {
-//            System.out.println("\t" + tagKey);
-//        }
 
         if (tag.contains("Enchantments")) {
             RegistryOps<Tag> registryOps = provider.createSerializationContext(NbtOps.INSTANCE);
@@ -33,13 +28,10 @@ public interface IEnchantableBlockEntity {
                     .parse(registryOps, tag.get("Enchantments"))
                     .resultOrPartial()
                     .ifPresent(this::setEnchantment);
-//            System.out.println("tag contains Enchantments");
         }
-//        else System.out.println("ELSE ELSE ELSE ELSE");
     }
 
     default void writeEnchantments(CompoundTag tag, HolderLookup.Provider provider) {
-//        System.out.println("QQQ I AM WRITING THE ENCHANTMENT");
 
         if (!getEnchantments().isEmpty()) {
             var registryOps = provider.createSerializationContext(NbtOps.INSTANCE);

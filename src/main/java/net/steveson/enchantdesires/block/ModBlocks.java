@@ -1,21 +1,13 @@
 package net.steveson.enchantdesires.block;
 
 import com.simibubi.create.foundation.block.DyedBlockList;
-import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.tterrag.registrate.util.entry.BlockEntry;
-import dev.lopyluna.dndesires.content.configs.server.kinetics.DStress;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.util.DeferredSoundType;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.steveson.enchantdesires.CreateEnchantableDesiresMod;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreBlock;
 import net.steveson.enchantdesires.block.bore.EnchantableBoreBlockMovementBehavior;
-import net.steveson.enchantdesires.block.industrial_fan.EnchantableIndustrialFanBlock;
 
 import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
 import static com.simibubi.create.foundation.data.TagGen.pickaxeOnly;
@@ -50,20 +42,6 @@ public class ModBlocks {
 //                .build()
                 .register();
     });
-
-    public static final BlockEntry<EnchantableIndustrialFanBlock> ENCHANTABLE_INDUSTRIAL_FAN_BLOCK = REGISTRATE
-            .block("enchantable_industrial_fan", EnchantableIndustrialFanBlock::new)
-            .initialProperties(SharedProperties::stone)
-            .addLayer(() -> RenderType::cutoutMipped)
-            .properties(p -> p.noOcclusion().mapColor(MapColor.TERRACOTTA_CYAN).requiresCorrectToolForDrops().sound(SoundType.NETHERITE_BLOCK))
-
-            .blockstate(BlockStateGen.directionalBlockProvider(true))
-            .transform(pickaxeOnly())
-//            .transform(DStress.setImpact(4))
-//            .transform(DStress.setCapacity(16))
-//            .build()
-            .register();
-
 
 
 

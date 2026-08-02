@@ -15,14 +15,4 @@ public class PoseStackDotUse {
             poseStack.popPose();
         }
     }
-
-
-//    public static <T> T usePoseStack(PoseStack poseStack, Function<PoseStack, T> block) {
-//        poseStack.pushPose();
-//        try {
-//            return block.apply(poseStack);
-//        } finally {
-//            poseStack.popPose();
-//        }
-//    }
 }

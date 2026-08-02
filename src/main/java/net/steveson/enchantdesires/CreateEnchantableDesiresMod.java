@@ -28,7 +28,6 @@ public class CreateEnchantableDesiresMod {
     public static final CreateRegistrate REGISTRATE = CreateRegistrate
             .create(MOD_ID);
 
-//    public static int cfgSize = 4;
 
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
@@ -51,8 +50,7 @@ public class CreateEnchantableDesiresMod {
         // Register the item to a creative tab
 //        modEventBus.addListener(this::addCreative);
 
-        // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, CEDnDConfig.SPEC);
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
